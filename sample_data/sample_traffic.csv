@@ -1,0 +1,16 @@
+timestamp,src_ip,method,url,query,body,status,user_agent
+2026-06-20T10:01:00Z,203.0.113.10,GET,/products,category=shoes,,200,Mozilla/5.0
+2026-06-20T10:01:05Z,203.0.113.10,GET,/search,q=running+shoes,,200,Mozilla/5.0
+2026-06-20T10:02:11Z,198.51.100.23,GET,/login,username=admin&password=' OR '1'='1,,200,curl/7.68.0
+2026-06-20T10:02:15Z,198.51.100.23,GET,/products,id=1 UNION SELECT username%2Cpassword FROM users,,500,curl/7.68.0
+2026-06-20T10:02:20Z,198.51.100.23,GET,/products,id=1 AND SLEEP(5),,200,curl/7.68.0
+2026-06-20T10:02:25Z,198.51.100.23,GET,/products,id=1; DROP TABLE users,,500,curl/7.68.0
+2026-06-20T10:02:30Z,198.51.100.23,GET,/account,id=1 AND extractvalue(1%2Cconcat(0x7e%2C(SELECT version()))),,500,curl/7.68.0
+2026-06-20T10:03:00Z,203.0.113.45,GET,/cart,item=42,,200,Mozilla/5.0
+2026-06-20T10:03:30Z,192.0.2.77,GET,/account,id=1' AND 1=1 --,,200,python-requests/2.28
+2026-06-20T10:03:35Z,192.0.2.77,GET,/account,id=1' AND 1=2 --,,200,python-requests/2.28
+2026-06-20T10:04:00Z,192.0.2.77,GET,/account,id=1%27%20OR%20%271%27=%271,,200,python-requests/2.28
+2026-06-20T10:04:10Z,192.0.2.77,GET,/account,id=1 AND (SELECT table_name FROM information_schema.tables),,500,python-requests/2.28
+2026-06-20T10:05:00Z,203.0.113.99,GET,/blog,page=2,,200,Mozilla/5.0
+2026-06-20T10:05:05Z,203.0.113.99,POST,/comment,,name=John&comment=Great article!,201,Mozilla/5.0
+2026-06-20T10:06:00Z,198.51.100.50,POST,/login,,username=admin' OR 1=1#&password=x,200,sqlmap/1.6

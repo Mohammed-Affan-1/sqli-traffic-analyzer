@@ -1,0 +1,215 @@
+{
+  "total_requests": 15,
+  "flagged_requests": 10,
+  "findings": [
+    {
+      "timestamp": "2026-06-20T10:02:30Z",
+      "src_ip": "198.51.100.23",
+      "method": "GET",
+      "url": "/account",
+      "matched_payload": "id=1 AND extractvalue(1,concat(0x7e,(SELECT version())))",
+      "techniques": [
+        "error_based",
+        "info_gathering"
+      ],
+      "details": {
+        "error_based": [
+          "extractvalue("
+        ],
+        "info_gathering": [
+          "version()"
+        ]
+      },
+      "score": 7
+    },
+    {
+      "timestamp": "2026-06-20T10:03:30Z",
+      "src_ip": "192.0.2.77",
+      "method": "GET",
+      "url": "/account",
+      "matched_payload": "id=1' AND 1=1 --",
+      "techniques": [
+        "tautology",
+        "boolean_blind"
+      ],
+      "details": {
+        "tautology": [
+          "AND 1=1",
+          "' AND 1=1"
+        ],
+        "boolean_blind": [
+          "AND 1=1 --"
+        ]
+      },
+      "score": 7
+    },
+    {
+      "timestamp": "2026-06-20T10:03:35Z",
+      "src_ip": "192.0.2.77",
+      "method": "GET",
+      "url": "/account",
+      "matched_payload": "id=1' AND 1=2 --",
+      "techniques": [
+        "tautology",
+        "boolean_blind"
+      ],
+      "details": {
+        "tautology": [
+          "AND 1=2",
+          "' AND 1=2"
+        ],
+        "boolean_blind": [
+          "AND 1=2 --"
+        ]
+      },
+      "score": 7
+    },
+    {
+      "timestamp": "2026-06-20T10:02:25Z",
+      "src_ip": "198.51.100.23",
+      "method": "GET",
+      "url": "/products",
+      "matched_payload": "id=1; DROP TABLE users",
+      "techniques": [
+        "stacked_queries"
+      ],
+      "details": {
+        "stacked_queries": [
+          "; DROP"
+        ]
+      },
+      "score": 6
+    },
+    {
+      "timestamp": "2026-06-20T10:02:15Z",
+      "src_ip": "198.51.100.23",
+      "method": "GET",
+      "url": "/products",
+      "matched_payload": "id=1 UNION SELECT username,password FROM users",
+      "techniques": [
+        "union_based"
+      ],
+      "details": {
+        "union_based": [
+          "UNION SELECT"
+        ]
+      },
+      "score": 5
+    },
+    {
+      "timestamp": "2026-06-20T10:02:20Z",
+      "src_ip": "198.51.100.23",
+      "method": "GET",
+      "url": "/products",
+      "matched_payload": "id=1 AND SLEEP(5)",
+      "techniques": [
+        "time_based_blind"
+      ],
+      "details": {
+        "time_based_blind": [
+          "SLEEP(5)"
+        ]
+      },
+      "score": 5
+    },
+    {
+      "timestamp": "2026-06-20T10:06:00Z",
+      "src_ip": "198.51.100.50",
+      "method": "POST",
+      "url": "/login",
+      "matched_payload": "admin' OR 1=1#",
+      "techniques": [
+        "tautology",
+        "comment_evasion"
+      ],
+      "details": {
+        "tautology": [
+          "OR 1=1",
+          "' OR 1=1"
+        ],
+        "comment_evasion": [
+          "#"
+        ]
+      },
+      "score": 5
+    },
+    {
+      "timestamp": "2026-06-20T10:02:11Z",
+      "src_ip": "198.51.100.23",
+      "method": "GET",
+      "url": "/login",
+      "matched_payload": "username=admin&password=' OR '1'='1",
+      "techniques": [
+        "tautology"
+      ],
+      "details": {
+        "tautology": [
+          "OR '1'='1"
+        ]
+      },
+      "score": 3
+    },
+    {
+      "timestamp": "2026-06-20T10:04:00Z",
+      "src_ip": "192.0.2.77",
+      "method": "GET",
+      "url": "/account",
+      "matched_payload": "id=1' OR '1'='1",
+      "techniques": [
+        "tautology"
+      ],
+      "details": {
+        "tautology": [
+          "OR '1'='1"
+        ]
+      },
+      "score": 3
+    },
+    {
+      "timestamp": "2026-06-20T10:04:10Z",
+      "src_ip": "192.0.2.77",
+      "method": "GET",
+      "url": "/account",
+      "matched_payload": "id=1 AND (SELECT table_name FROM information_schema.tables)",
+      "techniques": [
+        "info_gathering"
+      ],
+      "details": {
+        "info_gathering": [
+          "information_schema",
+          "table_name"
+        ]
+      },
+      "score": 3
+    }
+  ],
+  "technique_counter": {
+    "tautology": 5,
+    "union_based": 1,
+    "time_based_blind": 1,
+    "stacked_queries": 1,
+    "error_based": 1,
+    "info_gathering": 2,
+    "boolean_blind": 2,
+    "comment_evasion": 1
+  },
+  "src_ip_counter": {
+    "198.51.100.23": 5,
+    "192.0.2.77": 4,
+    "198.51.100.50": 1
+  },
+  "score_distribution": [
+    3,
+    5,
+    5,
+    6,
+    7,
+    7,
+    7,
+    3,
+    3,
+    5
+  ],
+  "analyzed_at": "2026-06-26T13:43:37.823527Z",
+  "source_file": "../sample_data/sample_traffic.csv"
+}
